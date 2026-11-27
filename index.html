@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نشاطات الغلق والتلخيص | كفاية الاتصال الكتابي - أول ثانوي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-soft: #eef3fa;
+      --text-main: #182235;
+      --text-muted: #526079;
+      --primary: #0f52ba;
+      --primary-light: #e7f0ff;
+      --accent: #0b875b;
+      --accent-light: #e5f7f0;
+      --gold: #c78b1e;
+      --gold-light: #fef6e6;
+      --border: #dce4f0;
+      --shadow: 0 10px 30px rgba(24, 34, 53, 0.08);
+    }
+
+    body.dark-mode {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-soft: #283548;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --primary: #3b82f6;
+      --primary-light: #1e3a8a;
+      --accent: #10b981;
+      --accent-light: #064e3b;
+      --gold: #fbbf24;
+      --gold-light: #451a03;
+      --border: #334155;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.75;
+      transition: background-color 0.3s, color 0.3s;
+      padding-bottom: 80px;
+    }
+
+    /* شريط تحكم المعلمة العلوي */
+    .teacher-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .brand-badge {
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tools-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-light);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .tool-btn {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tool-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* حاوية الشرائح */
+    .container {
+      max-width: 1150px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    .slide {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .slide-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .slide-tag {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* شريحة الربط بالوطن */
+    .nation-hero {
+      text-align: center;
+      padding: 45px 25px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #064e3b 0%, #0b875b 55%, #0d9488 100%);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nation-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      font-size: 1rem;
+    }
+
+    .quran-verse {
+      font-family: 'Amiri', serif;
+      font-size: 2.7rem;
+      line-height: 1.6;
+      margin: 15px 0;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .nation-sub {
+      font-size: 1.2rem;
+      max-width: 750px;
+      margin: 15px auto 25px;
+      opacity: 0.95;
+    }
+
+    /* البطاقات والأزرار */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 22px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.2s;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .btn-action {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-green {
+      background: var(--accent);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .answer-box {
+      display: none;
+      margin-top: 18px;
+      background: var(--accent-light);
+      border-right: 5px solid var(--accent);
+      padding: 18px 22px;
+      border-radius: 12px;
+      font-size: 1.08rem;
+    }
+
+    .answer-box.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .clue-card {
+      cursor: pointer;
+      text-align: center;
+      border: 2px dashed var(--primary);
+      background: var(--primary-light);
+    }
+
+    .clue-card.revealed {
+      border-style: solid;
+      background: var(--bg-soft);
+    }
+
+    .literary-text {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--gold);
+      padding: 20px;
+      border-radius: 14px;
+      font-size: 1.15rem;
+      line-height: 1.95;
+      margin-bottom: 14px;
+    }
+
+    /* خريطة التوصيل التفاعلية */
+    .match-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .match-item {
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .match-item:hover {
+      border-color: var(--primary);
+    }
+
+    .match-item.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      transform: scale(1.02);
+    }
+
+    .match-item.matched {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+      cursor: default;
+    }
+
+    .match-item.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+
+    /* مخطط مهارات الكتابة */
+    .tree-root {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 16px 28px;
+      border-radius: 14px;
+      font-size: 1.4rem;
+      font-weight: 900;
+      max-width: 320px;
+      margin: 0 auto 24px;
+    }
+
+    /* شريط التنقل السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 999;
+    }
+
+    @media (max-width: 768px) {
+      .quran-verse { font-size: 2rem; }
+      .match-container { grid-template-columns: 1fr; }
+      .slide { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط أدوات المعلمة -->
+  <header class="teacher-bar">
+    <div class="brand">
+      <span>📘 كفاية الاتصال الكتابي</span>
+      <span class="brand-badge">أول ثانوي</span>
+    </div>
+
+    <nav class="nav-pills" id="navPills">
+      <button class="nav-btn active" onclick="goToSlide(0)">١. الوطن</button>
+      <button class="nav-btn" onclick="goToSlide(1)">٢. التمهيد والأهداف</button>
+      <button class="nav-btn" onclick="goToSlide(2)">٣. مقارنة المقدمتين</button>
+      <button class="nav-btn" onclick="goToSlide(3)">٤. التعليق على النص</button>
+      <button class="nav-btn" onclick="goToSlide(4)">٥. خريطة التوصيل</button>
+      <button class="nav-btn" onclick="goToSlide(5)">٦. ورقة العمل والمخطط</button>
+      <button class="nav-btn" onclick="goToSlide(6)">٧. الختام وبطاقة الخروج</button>
+    </nav>
+
+    <div class="tools-group">
+      <div class="timer-box">
+        <span>⏱️</span>
+        <span id="timerDisplay">03:00</span>
+        <button class="tool-btn" onclick="toggleTimer()" id="timerToggleBtn">ابدأ</button>
+        <button class="tool-btn" onclick="resetTimer()">إعادة</button>
+      </div>
+      <button class="tool-btn" onclick="toggleDarkMode()">🌓 تباين العرض</button>
+      <button class="tool-btn" onclick="toggleFullScreen()">⛶ ملء الشاشة</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- الشريحة 0: الربط بالوطن -->
+    <section class="slide active" id="slide-0">
+      <div class="nation-hero">
+        <div class="nation-badge">🇸🇦 قيمنا الوطنية | بداية مباركة لحصتنا</div>
+        <div class="quran-verse">﴿ رَبِّ اجْعَلْ هَٰذَا بَلَدًا آمِنًا ﴾</div>
+        <p class="nation-sub">
+          اللهم احفظ وطننا الغالي المملكة العربية السعودية، وأدم عليه نعمة الأمن والأمان والاستقرار، وبارك في جهود أبنائه وبناته لبناء مستقبل مزدهر بالعلم والمعرفة.
+        </p>
+        <div style="background: rgba(255,255,255,0.14); padding: 14px 22px; border-radius: 14px; max-width: 680px; margin: 0 auto 24px; font-size: 1.05rem;">
+          💡 <strong>ربط بالدرس:</strong> كما يبني الوطن نهضته على التخطيط السليم والرؤية الواضحة، فإن الكاتب المبدع يبني موضوعه على التخطيط والتصميم المتقن.
+        </div>
+        <button class="btn-action btn-gold" onclick="goToSlide(1)">انطلقي إلى تمهيد الدرس ⬅️</button>
+      </div>
+    </section>
+
+    <!-- الشريحة 1: التمهيد الاستنتاجي والأهداف -->
+    <section class="slide" id="slide-1">
+      <div class="slide-header">
+        <h2 class="slide-title">🔍 التمهيد: اكتشفي عنوان درس اليوم</h2>
+        <span class="slide-tag">الوحدة التدريبية الرابعة</span>
+      </div>
+
+      <p style="font-size: 1.15rem; margin-bottom: 12px;">
+        <strong>سؤال التحدي للطالبات:</strong> اضغطي على البطاقات الثلاث بالترتيب لقراءة القرائن، ثم استنتجي اسم محطتنا اليوم في نهاية الوحدة:
+      </p>
+
+      <div class="grid-3">
+        <div class="card clue-card" onclick="revealClue(this, 'القرينة الأولى: نصل إليها في ختام الوحدة لنجمع كل ما تعلمناه في صورة واحدة واضحة.')">
+          <h3>🔒 القرينة (١)</h3>
+          <p>اضغطي للكشف</p>
+        </div>
+        <div class="card clue-card" onclick="revealClue(this, 'القرينة الثانية: نقارن فيها بين المقدمات ونعلّق على النصوص لنقيّم جودة الكتابة.')">
+          <h3>🔒 القرينة (٢)</h3>
+          <p>اضغطي للكشف</p>
+        </div>
+        <div class="card clue-card" onclick="revealClue(this, 'القرينة الثالثة: نرسم فيها خريطة شاملة لمهارات وخطوات بناء الموضوع وتصميمه.')">
+          <h3>🔒 القرينة (٣)</h3>
+          <p>اضغطي للكشف</p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 22px;">
+        <button class="btn-action btn-green" onclick="toggleAnswer('lessonTitleReveal')">✨ كشف عنوان الدرس وأهدافه</button>
+      </div>
+
+      <div class="answer-box" id="lessonTitleReveal">
+        <h3 style="font-size: 1.5rem; color: var(--accent); margin-bottom: 12px;">🎯 عنوان الدرس: نشاطات الغلق والتلخيص</h3>
+        <p style="font-weight: 700; margin-bottom: 8px;">أهداف درسنا اليوم:</p>
+        <ul style="padding-right: 22px; font-size: 1.1rem;">
+          <li>أن تقارن الطالبة بين المقدمتين بحسب ما درسته في الوحدة.</li>
+          <li>أن تعلّق الطالبة على النص تعليقًا أدبيًا وبنائيًا منظمًا.</li>
+          <li>أن تقارن الطالبة بين خطوات ومهارات بناء الموضوع وتصميم مخطط الموضوع.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- الشريحة 2: النشاط الأول - مقارنة المقدمتين -->
+    <section class="slide" id="slide-2">
+      <div class="slide-header">
+        <h2 class="slide-title">⚖️ النشاط (١): المقارنة والمفاضلة بين مقدمتين</h2>
+        <span class="slide-tag">كتاب الطالبة ص ١٧٧</span>
+      </div>
+
+      <p style="font-size: 1.1rem; margin-bottom: 16px;">
+        مقالتان أدبيتان بعنوان <strong>(الضمير)</strong> لكاتبين مختلفين؛ اقرئي الفقرة الأولى من مقدمتيهما، ثم بيّني مزايا كل مقدمة وأيهما تفضّلين ولماذا:
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📝 المقدمة الأولى (الأسلوب الفلسفي التعريفي)</h3>
+          <div class="literary-text">
+            «أتدري ما الخُلُق عندي؟ هو شعور المرء أنه مسؤول أمام ضميره عما يجب أن يفعل؛ لذلك لا أسمي الكريم كريمًا حتى تستوي عنده صدقة السر وصدقة العلانية، ولا العفيف عفيفًا حتى يعفّ في حالة الأمن كما يعفّ في حالة الخوف، ولا الصادق صادقًا حتى يصدق في أفعاله صدقه في أقواله، ولا الرحيم رحيمًا حتى يبكي قلبه قبل أن تبكي عيناه.»
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📖 المقدمة الثانية (الأسلوب القصصي المشهدي)</h3>
+          <div class="literary-text">
+            «في جنح ليل شديد الظلام، قارس البرد، في عام هو من أشد الأعوام مجاعة (عام الرمادة)، وبينما سياط الجوع تلهب الجسد المضنى فقرًا وعُدْمًا... كانت الروح المؤمنة بربها تقاوم لهيب الجوع وأنياب البرد، فتأبى أن تضيف إلى قليل ما رزقها الله من (اللبن) شيئًا من الماء تزيد به في إنائها. إنها الروح التي تعلم أنه وإن غاب عنها (عمر) فإن الله حاضر لا يغيب.»
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-action" onclick="toggleAnswer('introCompareAns')">💡 إظهار التعليق والمفاضلة النموذجية</button>
+
+      <div class="answer-box" id="introCompareAns">
+        <p><strong>• مزايا المقدمة الأولى:</strong> بدأت بسؤال مثير للانتباه، ثم قدّمت تعريفًا واضحًا ومباشرًا للخُلُق والضمير، وقسّمت الصفات بتوازن لغوي جميل يقنع العقل.</p>
+        <p style="margin-top: 8px;"><strong>• مزايا المقدمة الثانية:</strong> اعتمدت على القصة المؤثرة والتصوير الفني الحيّ (عام الرمادة وبائعة اللبن)، مما يثير العاطفة ويشوّق القارئ لمتابعة المقالة.</p>
+        <p style="margin-top: 8px;"><strong>• المفاضلة:</strong> المقدمة الثانية أكثر تشويقًا وتأثيرًا في النفس لكونها قصة واقعية مؤثرة، بينما الأولى أكثر وضوحًا وتحديدًا للمفهوم من البداية.</p>
+      </div>
+    </section>
+
+    <!-- الشريحة 3: النشاط الثاني - التعليق على النص -->
+    <section class="slide" id="slide-3">
+      <div class="slide-header">
+        <h2 class="slide-title">🔎 النشاط (٢): التعليق على النص</h2>
+        <span class="slide-tag">كتاب الطالبة ص ١٧٩</span>
+      </div>
+
+      <div class="literary-text">
+        «في حياتنا اليومية نتعرض لكثير من المثيرات والأحداث، ونتعامل مع العديد من الأشخاص، وحين نبحث عن الجوانب المضيئة والطيبة في هذه المثيرات وهؤلاء الأشخاص، ونتغافل عن الجوانب السيئة؛ فإننا حينئذ نفكر بإيجابية.
+        إذا تحدث إليك شخص فانظر إلى الجانب الإيجابي في حديثه، إذا تعرضت لمشكلة فانظر إلى الجانب الإيجابي منها؛ إن هذا يساعدك على فهم وجهة نظر محدثك، ويعينك على سبر أغوار المشكلة، ومن ثَمَّ الوصول إلى قرار مناسب.
+        هذا – بالطبع – لا يعني أن الأمور دائمًا إيجابية، فهناك كثير من المشكلات والسلبيات والمنغّصات والأحداث المؤلمة من حولنا، ولكن التفكير بإيجابية يجعلنا أقدر على مواجهة هذه الأحداث، واستغلال أفضل ما فيها لإثراء حياتنا، أو التغلب على مشكلاتها، أو التكيف معها.»
+        <div style="margin-top: 10px; font-weight: 800; color: var(--accent);">— د/ إبراهيم القعيد / العادات العشر للشخصية الناجحة</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>١. العنوان</h3>
+          <p>هل وضع الكاتب عنوانًا للنص؟ وكيف نقترح عنوانًا مناسبًا؟</p>
+        </div>
+        <div class="card">
+          <h3>٢. المقدمة</h3>
+          <p>كيف مهّد الكاتب لفكرته في الفقرة الأولى؟</p>
+        </div>
+        <div class="card">
+          <h3>٣. بناء الفقرات</h3>
+          <p>هل التزمت كل فقرة بفكرة رئيسة واضحة؟</p>
+        </div>
+        <div class="card">
+          <h3>٤. تسلسل الأفكار</h3>
+          <p>كيف انتقل الكاتب من التعريف إلى التطبيق ثم الاستدراك؟</p>
+        </div>
+        <div class="card">
+          <h3>٥. بناء الخاتمة</h3>
+          <p>كيف لخّص الكاتب أثر التفكير الإيجابي في نهاية النص؟</p>
+        </div>
+      </div>
+
+      <button class="btn-action" onclick="toggleAnswer('textCommentAns')">💡 إظهار بطاقة التعليق النموذجي</button>
+
+      <div class="answer-box" id="textCommentAns">
+        <ul style="padding-right: 20px;">
+          <li><strong>العنوان:</strong> النص بدون عنوان مباشر، ويُقترح له عنوان قصير دال مثل: <em>(التفكير الإيجابي)</em> أو <em>(الجانب المضيء)</em>.</li>
+          <li><strong>المقدمة:</strong> مقدمة تعريفية موفّقة عرّفت التفكير الإيجابي بوضوح ومهّدت للموضوع مباشرة.</li>
+          <li><strong>بناء الفقرات:</strong> جاء النص في ثلاث فقرات متوازنة، كل فقرة تعبّر عن فكرة رئيسة مستقلة وتبدأ بسطر جديد.</li>
+          <li><strong>تسلسل الأفكار:</strong> تسلسل منطقي متدرج؛ بدأ بتعريف التفكير الإيجابي، ثم تطبيقاته في الحوار والمشكلات، ثم توضيح الواقعية في التعامل مع السلبيات.</li>
+          <li><strong>بناء الخاتمة:</strong> خاتمة ملخِّصة ومؤثرة بيّنت ثمرة التفكير الإيجابي في إثراء الحياة والتغلب على المشكلات أو التكيف معها.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- الشريحة 4: خريطة توصيل تفاعلية -->
+    <section class="slide" id="slide-4">
+      <div class="slide-header">
+        <h2 class="slide-title">🧩 خريطة التوصيل التفاعلية</h2>
+        <span class="slide-tag">نشاط تنشيطي للطالبات</span>
+      </div>
+
+      <p style="font-size: 1.12rem;">
+        <strong>طريقة اللعب:</strong> اضغطي على المفهوم في العمود الأيمن، ثم اضغطي على الوصف المناسب له في العمود الأيسر لتوصيلهما معًا:
+      </p>
+
+      <div class="match-container">
+        <div class="match-col" id="leftCol">
+          <div class="match-item" data-pair="1" onclick="selectLeft(this)">١. تصميم مخطط الموضوع</div>
+          <div class="match-item" data-pair="2" onclick="selectLeft(this)">٢. المقدمة الجيدة</div>
+          <div class="match-item" data-pair="3" onclick="selectLeft(this)">٣. بناء الفقرة</div>
+          <div class="match-item" data-pair="4" onclick="selectLeft(this)">٤. الخاتمة الناجحة</div>
+        </div>
+
+        <div class="match-col" id="rightCol">
+          <div class="match-item" data-pair="3" onclick="selectRight(this)">تعبّر عن فكرة رئيسة واحدة وتفصيلاتها</div>
+          <div class="match-item" data-pair="1" onclick="selectRight(this)">تحديد العناصر والأفكار الرئيسة قبل الكتابة</div>
+          <div class="match-item" data-pair="4" onclick="selectRight(this)">تلخّص الموضوع وتترك أثرًا واضحًا لدى القارئ</div>
+          <div class="match-item" data-pair="2" onclick="selectRight(this)">تشوّق القارئ وتمهّد لفكرة الموضوع</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+        <button class="tool-btn" onclick="resetMatching()">🔄 إعادة خريطة التوصيل</button>
+        <span id="matchStatus" style="font-weight: 800; color: var(--accent); font-size: 1.1rem;"></span>
+      </div>
+    </section>
+
+    <!-- الشريحة 5: ورقة العمل + مخطط مهارات الكتابة -->
+    <section class="slide" id="slide-5">
+      <div class="slide-header">
+        <h2 class="slide-title">📄 ورقة عمل: تصميم مخطط الموضوع ومهارات الكتابة</h2>
+        <span class="slide-tag">دمج ورقة العمل + ص ١٨٠</span>
+      </div>
+
+      <!-- الجزء الأول: مخطط مهارات الكتابة ص 180 -->
+      <div style="margin-bottom: 30px;">
+        <div class="tree-root">🌳 مهارات الكتابة</div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>١. خطوات بناء الموضوع</h3>
+            <p>اختيار الموضوع ← تحديد الهدف ← جمع المعلومات ← تخطيط الموضوع ← الكتابة الأولية ← المراجعة والتنقيح.</p>
+          </div>
+          <div class="card">
+            <h3>٢. مكونات التصميم</h3>
+            <p>العنوان الجذاب ← المقدمة المشوّقة ← العرض (الأفكار الرئيسة والفرعية) ← الخاتمة الملخِّصة.</p>
+          </div>
+          <div class="card">
+            <h3>٣. مهارات بناء الموضوع</h3>
+            <p>اختيار العنوان، بناء المقدمة، الكتابة في فقرات، تسلسل الأفكار، وبناء الخاتمة.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr style="border: 1px dashed var(--border); margin: 24px 0;" />
+
+      <!-- الجزء الثاني: أنشطة ورقة العمل المرفقة -->
+      <h3 style="font-size: 1.4rem; color: var(--accent); margin-bottom: 14px;">📝 أنشطة ورقة العمل (تصميم مخطط الموضوع):</h3>
+      <div class="grid-3">
+        <div class="card">
+          <h3>النشاط الرابع:</h3>
+          <p><strong>سجّلي قائمة بالأعمال التي يمثّل (تصميم المخطط) جزءًا أساسيًا منها:</strong></p>
+        </div>
+        <div class="card">
+          <h3>النشاط الخامس:</h3>
+          <p><strong>عندما أصمّم مخططًا لموضوع تعبيري فإن ذلك يساعدني على:</strong></p>
+        </div>
+        <div class="card">
+          <h3>النشاط السادس:</h3>
+          <p><strong>فكّري في الأضرار التي قد تلحق بدولة لو خلت من وزارة للتخطيط:</strong></p>
+        </div>
+      </div>
+
+      <button class="btn-action btn-green" onclick="toggleAnswer('worksheetAns')">💡 إظهار حلول ورقة العمل</button>
+
+      <div class="answer-box" id="worksheetAns">
+        <p><strong>• إجابة النشاط الرابع (أعمال تحتاج لتصميم مخطط):</strong> بناء المنازل والمدن (الهندسة المعمارية)، إعداد المشاريع التجارية، تصميم المواقع والتطبيقات، تأليف الكتب والأبحاث، وتنظيم الفعاليات والرحلات.</p>
+        <p style="margin-top: 8px;"><strong>• إجابة النشاط الخامس (فوائد تصميم مخطط للموضوع التعبيري):</strong> ترتيب الأفكار وتسلسلها بوضوح، عدم نسيان أي فكرة مهمة، توفير الوقت أثناء الكتابة، وتجنب التكرار والتشتت.</p>
+        <p style="margin-top: 8px;"><strong>• إجابة النشاط السادس (أضرار غياب التخطيط عن الدولة):</strong> عشوائية المشاريع، هدر الأموال والموارد، تعثّر التنمية في التعليم والصحة، وضعف الاستعداد للمستقبل والأزمات.</p>
+      </div>
+    </section>
+
+    <!-- الشريحة 6: سلسلة المهام وبطاقة الخروج -->
+    <section class="slide" id="slide-6">
+      <div class="slide-header">
+        <h2 class="slide-title">🎓 ختام الدرس: سلسلة المهام وبطاقة الخروج</h2>
+        <span class="slide-tag">طالباتي المميزات أبدعن</span>
+      </div>
+
+      <h3 style="margin-bottom: 12px; color: var(--primary);">🌟 اختاري مهمة من سلسلة المهام:</h3>
+      <div class="grid-3">
+        <div class="card" style="border-top: 5px solid var(--primary);">
+          <h3>🎨 المهمة (١)</h3>
+          <p style="font-size: 1.15rem; font-weight: 700;">عبّري برأيكِ عن أهمية التخطيط قبل الكتابة في جملة واحدة ملهمة.</p>
+        </div>
+        <div class="card" style="border-top: 5px solid var(--accent);">
+          <h3>🗺️ المهمة (٢)</h3>
+          <p style="font-size: 1.15rem; font-weight: 700;">ارسمي مخططًا سريعًا في دفتركِ يلخّص عناصر بناء الموضوع.</p>
+        </div>
+        <div class="card" style="border-top: 5px solid var(--gold);">
+          <h3>🔢 المهمة (٣)</h3>
+          <p style="font-size: 1.15rem; font-weight: 700;">لخّصي درس اليوم بمعلومة رياضية (مثال: تخطيط ١٠٠٪ + كتابة منظمة = موضوع متقن).</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 26px; background: var(--primary-light); border: 2px solid var(--primary);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <h3>🎫 بطاقة خروج: ماذا تعلّمنا اليوم؟</h3>
+          <span style="font-weight: 800; color: var(--primary);">❓ هل لديكم أي أسئلة؟</span>
+        </div>
+        <p style="margin: 10px 0;">مبدعتي الرائعة، لخّصي في نقطة واحدة أجمل ما تعلّمتِه من درس اليوم (يمكنكِ كتابة مشاركات الطالبات مباشرة هنا على الشاشة):</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <input type="text" id="exitInput" placeholder="اكتبي مشاركة الطالبة هنا..." style="flex: 1; min-width: 240px; padding: 12px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit; font-size: 1rem;" />
+          <button class="btn-action" style="margin-top: 0;" onclick="addExitNote()">➕ إضافة للوحة</button>
+        </div>
+        <ul id="exitList" style="margin-top: 14px; padding-right: 22px; font-weight: 700; font-size: 1.08rem;"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- شريط التنقل السفلي -->
+  <footer class="bottom-nav">
+    <button class="nav-btn" onclick="prevSlide()">➡️ الشريحة السابقة</button>
+    <span id="slideCounter" style="font-weight: 800; color: var(--text-muted);">الشريحة ١ من ٧</span>
+    <button class="nav-btn active" onclick="nextSlide()">الشريحة التالية ⬅️</button>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const navBtns = document.querySelectorAll('#navPills .nav-btn');
+    const arabicNums = ['١', '٢', '٣', '٤', '٥', '٦', '٧'];
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      navBtns[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      navBtns[currentSlide].classList.add('active');
+      document.getElementById('slideCounter').textContent = `الشريحة ${arabicNums[currentSlide]} من ${arabicNums[slides.length - 1]}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    // التنقل بلوحة المفاتيح
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'ArrowLeft') nextSlide();
+      if (e.key === 'ArrowRight') prevSlide();
+    });
+
+    function revealClue(el, text) {
+      el.classList.add('revealed');
+      el.querySelector('p').textContent = text;
+    }
+
+    function toggleAnswer(id) {
+      const box = document.getElementById(id);
+      box.classList.toggle('show');
+    }
+
+    // المؤقت الزمني للحصة
+    let secondsLeft = 180;
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      const secs = String(secondsLeft % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerToggleBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'ابدأ';
+      } else {
+        btn.textContent = 'إيقاف';
+        timerInterval = setInterval(() => {
+          if (secondsLeft > 0) {
+            secondsLeft--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'انتهى';
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      secondsLeft = 180;
+      updateTimerUI();
+      document.getElementById('timerToggleBtn').textContent = 'ابدأ';
+    }
+
+    // الوضع الليلي / تباين البروجكتر
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+
+    // ملء الشاشة
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    }
+
+    // خريطة التوصيل التفاعلية
+    let selectedLeft = null;
+    let matchedCount = 0;
+
+    function selectLeft(el) {
+      if (el.classList.contains('matched')) return;
+      document.querySelectorAll('#leftCol .match-item').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedLeft = el;
+    }
+
+    function selectRight(el) {
+      if (!selectedLeft || el.classList.contains('matched')) return;
+      if (selectedLeft.dataset.pair === el.dataset.pair) {
+        selectedLeft.classList.remove('selected');
+        selectedLeft.classList.add('matched');
+        el.classList.add('matched');
+        selectedLeft = null;
+        matchedCount++;
+        if (matchedCount === 4) {
+          document.getElementById('matchStatus').textContent = '🎉 أحسنتن! تم توصيل جميع المفاهيم بنجاح.';
+        }
+      } else {
+        el.classList.add('wrong');
+        setTimeout(() => el.classList.remove('wrong'), 600);
+      }
+    }
+
+    function resetMatching() {
+      selectedLeft = null;
+      matchedCount = 0;
+      document.getElementById('matchStatus').textContent = '';
+      document.querySelectorAll('.match-item').forEach(i => {
+        i.classList.remove('selected', 'matched', 'wrong');
+      });
+    }
+
+    // بطاقة الخروج
+    function addExitNote() {
+      const input = document.getElementById('exitInput');
+      const val = input.value.trim();
+      if (!val) return;
+      const li = document.createElement('li');
+      li.textContent = `✨ ${val}`;
+      document.getElementById('exitList').appendChild(li);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
